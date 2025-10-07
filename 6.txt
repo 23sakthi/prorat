@@ -1,0 +1,95 @@
+Exp 6:
+
+# Create a virtual environment
+python3 -m venv ~/stegano-env
+
+# Activate it
+source ~/stegano-env/bin/activate
+
+# Install stegano
+pip install stegano
+
+# Use it (while environment is activated)
+pip install stegano
+
+from stegano import lsb 
+secret = lsb.hide("cover.png", "Treasure is hidden in TCE Main Office") 
+secret.save("stego.png") 
+print(f"Secret Message embedded and saved as stego.png") 
+revealed = lsb.reveal("stego.png") 
+print("Extracted secret: ", revealed) 
+
+sudo apt install python3 python3-pip
+pip3 install stegano
+pip3 install Pillow
+
+Code: 
+pip install Pillow
+
+from PIL import Image 
+ 
+# --------- LSB Embedding --------- 
+def lsb_embed(cover_image_path, secret_message, stego_image_path): 
+    img = Image.open(cover_image_path) 
+    binary_msg = ''.join(format(ord(c), '08b') for c in secret_message) + '11111110' 
+    data = iter(img.getdata()) 
+    new_pixels = [] 
+    msg_index = 0 
+ 
+    for pixel in data: 
+        r, g, b = pixel[:3] 
+        if msg_index < len(binary_msg): 
+            r = (r & ~1) | int(binary_msg[msg_index]) 
+            msg_index += 1 
+        if msg_index < len(binary_msg): 
+            g = (g & ~1) | int(binary_msg[msg_index]) 
+            msg_index += 1 
+        if msg_index < len(binary_msg): 
+            b = (b & ~1) | int(binary_msg[msg_index]) 
+            msg_index += 1 
+        new_pixels.append((r, g, b)) 
+        if msg_index >= len(binary_msg): 
+            new_pixels.extend(data) 
+            break 
+ 
+    stego_img = Image.new(img.mode, img.size) 
+    stego_img.putdata(new_pixels) 
+    stego_img.save(stego_image_path) 
+    print(f"Secret Message embedded and saved as {stego_image_path}") 
+# --------- LSB Extraction --------- 
+def lsb_extract(stego_image_path): 
+    img = Image.open(stego_image_path) 
+    binary_data = "" 
+    for pixel in img.getdata(): 
+        r, g, b = pixel[:3] 
+        binary_data += str(r & 1) 
+        binary_data += str(g & 1) 
+        binary_data += str(b & 1) 
+ 
+    secret_bits = [binary_data[i:i+8] for i in range(0, len(binary_data), 8)] 
+    secret_message = "" 
+    for byte in secret_bits: 
+        if byte == '11111110':  # Stop at marker 
+            break 
+        secret_message += chr(int(byte, 2)) 
+ 
+    print(f"Extracted secret: {secret_message}") 
+    return secret_message 
+ 
+ 
+# --------- Main Program --------- 
+if __name__ == "__main__": 
+    choice = input("Enter 1 for Embedding or 2 for Extraction: ") 
+ 
+    if choice == "1": 
+        cover = input("Enter cover image filename: ") 
+        message = input("Enter secret message: ") 
+        stego = input("Enter output stego image filename: ") 
+        lsb_embed(cover, message, stego) 
+ 
+    elif choice == "2": 
+        stego = input("Enter stego image filename: ") 
+        lsb_extract(stego) 
+ 
+    else: 
+        print("Invalid choice")

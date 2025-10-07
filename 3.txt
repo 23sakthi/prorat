@@ -1,0 +1,37 @@
+Exp 3:
+Nmap:
+Host Discovery:
+1. ICMP Echo request:
+    nmap -sn -PE <192.168.56.0/24>
+2. ICMP Timestamp Requests 
+    nmap -sn -PP <192.168.56.0/24>
+3. ICMP Netmask Requests
+    nmap -sn -PM <192.168.56.0/24>
+4. TCP SYN Ping Sweep 
+    nmap -sn -PS21,22,80,443 <192.168.56.0/24> 
+5. UDP Ping Sweep 
+    nmap -sn -PU53,67,161 <192.168.56.0/24>
+    nmap -sn -PS80,443 -PU53,161 <192.168.56.0/24>  
+6. Broadcast ICMP Address:
+   sudo ping -b 192.168.1.255
+
+Disabling reverse DNS lookup 
+nmap -n -sn <192.168.56.0/24> 
+
+Port Scanning:
+
+1.TCP Connect Scan    nmap -sT <192.168.56.101>
+2. SYN Scan  nmap -sS 192.168.56.101 (half open scan)
+3. Stealth scan nmap -sS -f 192.168.56.101 (-sF -sX -sN)
+4. Decoy Scan nmap -sS -D RND:5 192.168.56.101 
+5. FTP Bounce Scan nmap -b msfadmin:msfadmin@192.168.56.101(meta_ip) 192.168.56.102(kali ip)
+6. Aggressive Scan nmap -A 192.168.56.101 
+
+Service Version Detection
+nmap -sV 192.168.56.101
+
+OS Detection
+nmap -O 192.168.56.101 
+
+Specific port scanning
+nmap -p 21,22,80,443 192.168.56.101 

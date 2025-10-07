@@ -1,0 +1,162 @@
+Exp 7:
+
+password sniffing:
+
+Sudo msfconsole 
+use auxiliary/sniffer/psnuffle 
+set INTERFACE eth0 
+run 
+
+run ftp <metaip> om other terminal
+capture wireshark traffic by usinf filter ftp
+
+BurpSuite:
+EX NO 7
+Both the VM Kali and Metasploitable to be connected in Bridged Adapter Network
+Password Capture using Wireshark
+o	In kali, open wireshark
+o	Start packet capturing on Wireshark (select active interface) in kali linux
+o	Open Kali Linux terminal.
+cmd => ftp <meta-ip>
+Provide username and password of msfadmin
+Name : msfadmin
+Password: msfadmin
+ 
+o	In Wireshark, filter packets with:ftp and observe credentials in USER and PASS commands.
+
+Sniffing using Burpsuite
+Firefox Configuration:
+	Open Firefox settings and go to Preferences > Network Settings.
+	Select Manual proxy configuration and set:
+	HTTP Proxy: 127.0.0.1
+	Port: 8080
+	Check Use this proxy server for all protocols and save the settings.
+
+Proxy Module
+1) Intercept: Capture browser requests.
+1)	Open firefox in kali and browse : http://<meta ip>
+Output will be: 
+_ __ ___   ___| |_ __ _ ___ _ __ | | ___ (_) |_ __ _| |__ | | ___|___ \ 
+| '_ ` _ \ / _ \ __/ _` / __| '_ \| |/ _ \| | __/ _` | '_ \| |/ _ \ __) |
+| | | | | |  __/ || (_| \__ \ |_) | | (_) | | || (_| | |_) | |  __// __/ 
+|_| |_| |_|\___|\__\__,_|___/ .__/|_|\___/|_|\__\__,_|_.__/|_|\___|_____|
+                            |_|                                          
+
+
+Warning: Never expose this VM to an untrusted network!
+Contact: msfdev[at]metasploit.com
+Login with msfadmin/msfadmin to get started
+
+2)	In Burp go to Proxy → Intercept tab → click Intercept is on to enable.
+3)	Browse a website in firefox like : http://httpbin.org/get
+4)	Intercepted HTTP requests appear in the Intercept tab. By right clicking any one of the request displayed in the intercept tab,  you can view/modify/forward/drop them.
+
+2)HTTP History: Review all recorded requests and responses.
+1) In Burp: go to Proxy → HTTP history (tab).
+2) You’ll see a table of recorded requests. Columns include: Method, Host, URL, Status, MIME type, Length, Comment.
+3) Click any row to open the detail pane below (or to the right) showing:
+•	Left pane: Request (Raw / Params / Headers / Body).
+•	Right pane: Response (Raw / Headers / Body / Render).
+4)Use the Filter box (top of the table) to narrow by host, method, status, MIME type, or text.
+5)	Right click a request to Send to Repeater, Save selected items, Copy URL, Show in site map, or Add comment/Tag.
+
+Target Module
+Important: (Turn off he intercept)
+•	Site Map: Explore the discovered structure of the application.
+1)	In Burp: click Target (top menu).
+2)	Select Site map (left pane under Target).
+3)	You’ll see a tree of hosts on the left and directories/paths on the right.
+(upto this step enough)
+4)	Click any request row to view details in the lower pane: Request and Response tabs (Raw, Headers, Params).
+5)	 Right click a request in the Site map to get useful actions:
+•	Open in browser — open that URL in your browser (useful to reproduce).
+•	Show in proxy / Show in scanner — jump to that tool’s view.
+•	Send to Repeater / Send to Intruder / Copy URL etc.
+•	Exclude from scope or Include in scope (quick toggles).
+
+•	Scope: Define in-scope URLs for testing.
+1)	Right click a request in the Site map > choose add to scope
+2)	In Burp: click Target → Scope (tab under Target).
+3)	This view lists current in scope items and scope rules.
+Repeater Module
+•	Request Modification: Edit HTTP requests (headers/parameters).
+•	Response Analysis: Resend and study modified requests.
+1)	Go to firebox and browse : http://<meta ip> /dvwa/login.php
+2)	In Burp: Proxy → Intercept → Intercept is on.
+3)	In the browser, where you have opened previously – login with credentials (http://<meta ip> /dvwa/login.php)  . HTTP request will pause and appear in Burp’s Proxy > Intercept window.
+4)	 Review the request. Right click the request and choose Send to Repeater (or click the “Action → Send to Repeater” control).
+5)	Switch to Repeater tab. There you’ll see the request in the left pane and the server response (after you send) in the right pane.
+6)	Edit the request in the left pane. You can edit:
+•	Request line (method, path, HTTP version): e.g., change GET /page to POST /page if appropriate.
+•	Headers: modify User-Agent, Referer, Cookie, etc.
+•	Query parameters: change ?id=1 → ?id=2.
+•	Body (for POST): change form parameters (e.g., username=alice&password=test).
+7)	After editing, click Go (top right of Repeater) to send the modified request to the target. The response appears on the right. –
+If Go option not available click send button on the top right – the response appear down
+8)	Then go to the login page login with the changed password.
+
+
+
+
+
+Intruder Module
+•	Attack Types: Choose Sniper, Battering Ram, Pitchfork, or Cluster Bomb.
+•	Payload Positions: Mark fields for testing (e.g., username/password).
+•	Payload Sets: Load wordlists.
+•	Options: Configure attack speed and matching.
+•	Results: Detect valid login credentials.
+
+o	sudo service apache2 start
+
+o	sudo service mysql start
+ 
+o	Verify the application is accessible by opening a browser and navigating to http://<victim-ip>/dvwa.
+o	Open Burp Suite and go to the Proxy tab.
+o	In the Proxy > Intercept tab, turn the intercept on.
+	Open Firefox settings and go to Preferences > Network Settings.
+	Select Manual proxy configuration and set:
+	HTTP Proxy: 127.0.0.1
+	Port: 8080
+	Check Use this proxy server for all protocols and save the settings.
+o	In your browser, try to log in to DVWA with incorrect credentials. Burp Suite will intercept this request.
+o	Right-click the intercepted request which is in Intercept tab and choose Send to Intruder.
+o	In Burp Suite, go to the Intruder tab. You'll see the intercepted login request listed.
+o	In the Positions tab, you'll see the captured POST request from the login form.
+o	Mark the username and password fields as payload positions by selecting them and clicking Add §.
+o	In the Payloads tab(after clicking Add I will be in right side), click Load and select a wordlist from your Kali Linux system.
+o	Go to kali terminal 
+o	cmd=> cd /usr/share/wordlists
+o	cmd=> sudo gunzip rockyou.txt.gz
+o	cmd=> ls -lh rockyou.txt
+o	After running these commands when you click load in payloads tab – browse location /usr/share/wordlists here select rockyou.txt file
+•	Choose any attack(Sniper, Battering Ram, Pitchfork, or Cluster Bomb) Click Start Attack in Burp Suite. The Intruder module will begin testing the payloads against the login form.
+o	A valid login attempt might show a different HTTP status (e.g., 200 OK with a welcome message) compared to invalid ones (e.g., 403 or 401).
+
+Password Cracking Activity:
+1.	Capture a login request from Proxy.
+1.	Open a browser and navigate to http://<victim-ip>/dvwa (make sure intercept off)
+1.	In Burp Suite:
+o	Go to Proxy > Intercept → Make sure Intercept is ON.
+2.	In the DVWA page on Kali’s browser, go to Login Page.
+3.	Try logging in with dummy credentials:
+o	Username: admin
+o	Password: 123456
+
+4.	Right-click the intercepted request which is in Intercept tab and choose Send to Intruder.
+5.	In Burp Suite, go to the Intruder tab. You'll see the intercepted login request listed.
+6.	Clear All positions.
+7.	Highlight only the password field value (e.g., password=123456) and click Add §.
+8.	Go to the Payloads tab.
+9.	Under Payload Set 1, click Load.
+10.	Navigate to the Kali default wordlist:
+11.	/usr/share/wordlists/rockyou.txt.gz
+12.	If it’s compressed, decompress it first:
+Go to kali terminal 
+o	cmd=> cd /usr/share/wordlists
+o	cmd=> sudo gunzip rockyou.txt.gz
+o	cmd=> ls -lh rockyou.txt
+13.	Attack type: Choose Sniper (for single field) or Cluster Bomb (for username + password combo).
+14.	Click start attack
+15.	Identify correct credentials by response length/status.
+16.	If status code 302 wrong password, if 200 correct password
+

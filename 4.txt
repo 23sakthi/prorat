@@ -1,0 +1,95 @@
+Exp 4:
+Vulnerability analysis
+
+ls /usr/share/nmap/scripts - lists all scripts available
+
+nmap --script <vul-name> <ip>
+
+Web Application Vulnerabilities: 
+http-Enum Enumerates web directories. 
+http-vuln-cve2017-5638 Checks for Apache Struts CVE-2017-5638.
+http-dombased-xss  Detects DOM-based XSS vulnerabilities.
+http-sql-injection  Attempts to detect SQL injection vulnerabilities. 
+http-shellshock Tests for Shellshock vulnerability in CGI scripts.
+
+SMB / Windows Vulnerabilities: 
+smb-vuln-ms17-010 Tests for EternalBlue vulnerability (WannaCry). 
+smb-os-discovery  Reveals OS details via SMB
+smb-enum-shares  Lists available SMB shares.
+smb-security-mode  Detects insecure SMB configurations. 
+smb-vuln-cve-2017-7494 – Samba remote code execution vulnerability.
+
+FTP Vulnerabilities: 
+ftp-anon  Checks for anonymous FTP login. 
+ftp-vsftpd-backdoor  Detects vsFTPd backdoor.
+ftp-syst Gets FTP server system information.
+ftp-bounce  Checks if FTP server allows bounce scanning. 
+
+Other Service-Level Vulnerabilities: 
+ ssl-enum-ciphers  Lists supported SSL/TLS ciphers and weaknesses. 
+mysql-empty-password – Detects MySQL accounts with no password.
+dns-zone-transfer – Attempts DNS zone transfer.
+telnet-encryption – Checks if Telnet server encrypts traffic.
+vulners – Maps version data to known CVEs via Vulners DB.
+ajp-headers – Detects Apache JServ Protocol vulnerabilities.
+
+Proxy Preparation
+Changing MAC Address using macchanger: 
+Check current MAC address: 
+ifconfig eth0 
+2. Turn off network interface: 
+sudo ifconfig eth0 down 
+3. Change MAC address randomly: 
+sudo macchanger -r eth0 
+4. Turn the interface back on: 
+sudo ifconfig eth0 up 
+5. Verify the new MAC: 
+macchanger -s eth0 
+
+Using VPN for IP Anonymization (e.g., OpenVPN):
+sudo apt install openvpn 
+Download .ovpn - ca196
+uname : vpnbook
+passwd : 54ac423
+
+curl ipinfo.io/ip
+
+cd downloads
+ls
+cd vpnbook-openvpn-ca196
+ls
+sudo openvpn vpnbook-ca196-udp25000.ovpn 
+
+curl ipinfo.io/ip
+whatismyip.com website : before and after vpn
+
+ip route
+sudo nmap -e tun2 --packet-trace tce.edu
+
+Open wireshark > choose tunnel 2 as interface and capture packets and analyze
+
+Using ProxyChains for anonymized scanning: 
+
+sudo apt install tor proxychains
+sudo service tor start 
+sudo nano /etc/proxychains.conf 
+Ensure this line is present at the end: 
+socks4 127.0.0.1 9050 
+proxychains nmap -sT -Pn 192.168.56.106<metaip> 
+proxychains curl https://www.pinterest.com
+
+User Enumeration
+enum4linux -a 192.168.56.101 
+enum4linux -u  -p 192.168.56.106
+
+rpcclient -U ' ' 192.168.56.101
+ enumdomusers
+queryuser 0x4be 
+getdompinfo
+
+FTP Misconfigurations: 
+ftp 192.168.56.101 
+ls
+get <filename>
+put <filename>
+

@@ -1,0 +1,46 @@
+exp2
+Passive reconniasance
+
+sudo apt install whois
+whois www.tce.edu
+or visit https://whois.domaintools.com
+
+https://archive.org/tce.edu 2020 snapshot
+
+netcraft > site report > www.google.com
+for subdomain finding : crt.sh
+To find a website's tech stack : https://builtwith.com/
+
+Google hacking & search Operators:
+
+site:prepinsta.com filetype:pdf
+inurl:admin site:amarsinghcollege.ac.in
+intitle:"index of" site:.edu
+site:prepinsta.com inurl:login 
+site:fda.gov filetype:xls 
+cache:prepinsta.com
+link:prepinsta.com
+site:prepinsta.com filetype:sql
+intitle:"password file" filetype:txt 
+site:prepinsta.com intext:"confidential" 
+site:*.google.com -www
+filetype:bak OR filetype:old OR filetype:backup site:google.com
+intitle:"restricted" site:google.com
+
+Active Reconnaisance:
+host tce.edu
+dig tce.edu
+dig tce.edu NS
+dig tce.edu MX
+dig tce.edu ANY 
+dig tce.edu TXT
+dig tce.edu SPF
+dig tce.edu DKIM
+dnsenum google.com
+dig -x <target_ip(8.8.8.8)>
+
+Use dig or host to attempt a zone transfer: 
+
+dig ns zonetransfer.me
+dig axfr zonetransfer.me @nsztm2.diji.ninja. 
+

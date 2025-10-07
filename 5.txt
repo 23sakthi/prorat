@@ -1,0 +1,99 @@
+Exp 5:
+Windows 7: 
+VM : https://archive.org/details/Windows7-iso 
+
+Anivirus detection test:
+
+X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H* 
+
+save as .eicar.com
+
+Code – Turn Off Internet: 
+@echo off 
+ipconfig /release 
+
+Code - Turn On Internet: 
+@echo off 
+ipconfig /renew
+
+Save as .bat file both two
+Open cmd before and after running bat files and type ipconfig
+
+
+Popup(popup.vbs)
+X=MsgBox("Your text here", 0+64, "Title")
+
+Popup loop:
+do 
+X=MsgBox("Virus Spreading", 0+48, "Virus Warning") 
+loop
+
+Prorat:
+1. Attacker VM 
+OS: Windows 7 
+Windows 7 Internet Explorer Configuration: 
+Issue: Internet Explorer in Windows 7 VM doesn't load websites due to outdated TLS settings. 
+Solution - Enable TLS 1.2 in Internet Explorer: 
+1. Open Internet Options (Control Panel → Internet Options, or from IE: Tools → Internet Options) 
+2. Go to Advanced → Security tab -> Scroll down to Security section -> Tick Use TLS 1.1,Tick Use TLS 1.2 
+3. Click Apply → OK 
+4. Restart Internet Explorer 
+5. Test by opening https://www.google.com .  Websites now load properly in Windows 7 IE 
+
+Disable antivirus temporarily (only on attacker VM, not on host) 
+Disable Windows Defender: 
+1. Open Control Panel → System and Security 
+2. Click Windows Defender 
+3. Go to Settings → Real-time protection 
+4. Uncheck Turn on real-time protection 
+5. Click Save changes 
+
+Disable Windows Firewall: 
+1. Open Control Panel → System and Security 
+2. Click Windows Firewall 
+3. Select Turn Windows Firewall on or off 
+4. Check Turn off Windows Firewall for:  
+o Private network settings 
+o Public network settings 
+5. Click OK
+
+ Install ProRat (educational copy in lab repository) 
+Visit  https://prorat.software.informer.com/download/  and download the file and extract.
+
+Open ProRat on the attacker VM and Click Create → Create ProRat Server. 
+Enter the attacker VM’s IP address.
+Choose port 5110 (default) or any unused port. 
+Select options such as Show Message on Infection to simulate social engineering.
+Bind the server with a file → for example, an image  ile. (This is done to make the malicious server file 
+appear harmless, tricking the victim into opening it.)
+Choose a server icon to make the file look more legitimate. 
+Save the server file and click Finish.
+
+Create a Shared Folder on Host (Normal System) 
+ Shut down both the attacker and victim VMs. Create a folder in host system. 
+ Open VM Settings → Shared Folders. 
+ Create a new shared folder, choose the path on the host machine, and check Auto-mount for both VMs. 
+
+Create a Shared Folder on Host (Normal System) 
+ Shut down both the attacker and victim VMs. Create a folder in host system. 
+ Open VM Settings → Shared Folders. 
+ Create a new shared folder, choose the path on the host machine, and check Auto-mount for both VMs. 
+ Restart the VM after installation. 
+3. Enable Network Discovery (Windows VMs) 
+ Go to Control Panel → Network and Sharing Center → Advanced sharing settings. 
+ Turn on Network Discovery. 
+ After this, the VBoxSvr network will be visible. 
+
+ On the attacker VM, copy the generated malicious server file into the VBoxSvr shared network folder. 
+ On the victim VM, open the VBoxSvr shared network. 
+ Copy the server file from the shared folder and paste it into a local directory
+
+Run the file on the victim VM.
+ On attacker VM, open ProRat and connect to the victim’s IP & port.
+
+do the operations
+
+On victim VM, run: 
+9. netstat -ano to see active connections.
+Task Manager to identify suspicious processes.
+wireshark => filter : tcp.port==5110 
